@@ -1,0 +1,28 @@
+// Test file for formatter
+import random
+
+feature TestFeature{
+  name="Test Feature"
+
+  config {
+    value:int{
+      title:"Test Value"
+      description:"A test value"
+      default:10
+      range:1..100
+    }
+  }
+
+  implementation{
+    state{
+      counter:int=0
+    }
+
+    on_tick(context){
+      if(context.is_firing()){
+        // Do something
+        yield button_click(DPAD_UP)
+      }
+    }
+  }
+}

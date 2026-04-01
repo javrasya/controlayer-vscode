@@ -1,0 +1,29 @@
+feature TestLSP {
+    name = "Test LSP Features"
+    
+    config {
+        test_field: int {
+            title: "Test Field"
+            default: 42
+        }
+    }
+    
+    implementation {
+        state {
+            test_state: bool = false
+        }
+        
+        on_tick(context, api_events) {
+            // Test completion: type "context." to see methods
+            if (context.is_firing()) {
+                yield button_click(XButton.A)
+            }
+            
+            // Test config completion: type "config."
+            let value = config.test_field
+            
+            // Test state completion: type "state."
+            state.test_state = true
+        }
+    }
+}

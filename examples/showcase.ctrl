@@ -1,0 +1,65 @@
+feature RapidFire {
+    name = "Rapid Fire"
+
+    config {
+        fire_rate: int {
+            title: "Fire Rate (ms)"
+            description: "Delay between shots"
+            default: 50
+            range: [20, 200]
+        }
+        enabled: bool {
+            title: "Enable Rapid Fire"
+            default: True
+        }
+    }
+
+    monitor {
+        shots_fired: int {
+            title: "Shots Fired"
+            default: 0
+        }
+    }
+
+    mcp {
+        set_fire_rate:
+            """Set the fire rate in milliseconds"""
+            schema:
+            """{
+                "type": "object",
+                "properties": {
+                    "rate": {"type": "integer", "minimum": 20, "maximum": 200}
+                },
+                "required": ["rate"]
+            }"""
+    }
+
+    implementation {
+        on_init() {
+            self.last_fire = 0
+            self.total_shots = 0
+        }
+
+        on_tick() {
+            if not self.config.enabled {
+                return
+            }
+
+            if $ctrl.is_button_currently_pressed(XButton.R2) {
+                elapsed = $ctrl.elapsed_ms(self.last_fire)
+                if elapsed >= self.config.fire_rate {
+                    self.last_fire = $ctrl.now_ms()
+                    self.total_shots = self.total_shots + 1
+                    self.monitor.shots_fired = self.total_shots
+                    $ctrl.info(f"Shot #{self.total_shots}")
+                    yield $ctrl.button_click(XButton.R2)
+                }
+            }
+        }
+
+        method reset_counter() -> None {
+            self.total_shots = 0
+            self.monitor.shots_fired = 0
+        }
+    }
+}

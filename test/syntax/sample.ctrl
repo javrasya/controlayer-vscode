@@ -1,0 +1,88 @@
+feature SampleFeature {
+    name = "Sample Feature"
+
+    struct WeaponConfig {
+        weapon_id: Data[Gun] {
+            title: "Weapon"
+            default: None
+        }
+        attachments: List[str]
+    }
+
+    enum FireMode {
+        SINGLE: "single"
+        BURST: "burst"
+        AUTO: "auto"
+    }
+
+    config {
+        enabled: bool {
+            title: "Enable Feature"
+            default: True
+            restart_required: True
+        }
+
+        threshold: float {
+            title: "Threshold"
+            default: 0.5
+            range: [0.0, 1.0]
+        }
+
+        fire_mode: FireMode {
+            title: "Fire Mode"
+            default: FireMode.AUTO
+        }
+
+        validate() {
+            if self.enabled and self.threshold < 0.1 {
+                $ctrl.raise("Threshold too low")
+            }
+            return self
+        }
+    }
+
+    monitor {
+        current_weapon: Optional[Gun] {
+            title: "Current Weapon"
+            default: None
+        }
+        shots_fired: int {
+            title: "Shots Fired"
+            default: 0
+        }
+    }
+
+    implementation {
+        on_init() {
+            self.context.set("initialized", True)
+        }
+
+        on_tick() {
+            if not self.config.enabled {
+                return []
+            }
+
+            match self.config.fire_mode {
+                case FireMode.SINGLE {
+                    yield $ctrl.button_click(XButton.A)
+                }
+                case FireMode.BURST {
+                    for i in range(3) {
+                        yield $ctrl.button_click(XButton.A)
+                    }
+                }
+                case FireMode.AUTO {
+                    if self.context.is_button_pressed(XButton.RT) {
+                        yield $ctrl.button_press(XButton.A)
+                    }
+                }
+            }
+
+            return []
+        }
+
+        method update_monitor() -> None {
+            self.monitor.shots_fired += 1
+        }
+    }
+}

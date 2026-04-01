@@ -1,0 +1,135 @@
+// Sample Controlayer DSL file for testing syntax highlighting
+
+import { FeatureContext, Action } from "controlayer/core"
+import AutoPing from "./features/auto_ping"
+
+/* 
+ * This is a multi-line comment
+ * demonstrating the comment syntax
+ */
+
+feature AutoPingFeature {
+    // Configuration properties
+    number_of_pings: 3
+    ads_required: true
+    ping_delay: 100  // milliseconds
+    
+    def initialize(config) {
+        this.config = config
+        this.ping_count = 0
+    }
+    
+    def actions(context, api_events) {
+        if context.is_firing() and this.should_ping() {
+            this.ping_count += 1
+            return [
+                {
+                    type: "button_click",
+                    button: "DPAD_UP",
+                    duration: 50
+                }
+            ]
+        }
+        
+        if not context.is_firing() {
+            this.ping_count = 0
+        }
+        
+        return []
+    }
+    
+    def should_ping() {
+        if this.config.ads_required and not context.is_adsing() {
+            return false
+        }
+        
+        return this.ping_count < this.config.number_of_pings
+    }
+}
+
+// Constants
+const MAX_PINGS = 5
+const DEFAULT_DELAY = 100
+const BUTTON_MAPPINGS = {
+    "ping": "DPAD_UP",
+    "reload": "X",
+    "interact": "SQUARE"
+}
+
+// Example function
+def calculate_ping_interval(base_delay, multiplier) {
+    var result = base_delay * multiplier
+    
+    if result > 1000 {
+        result = 1000
+    } elif result < 50 {
+        result = 50
+    }
+    
+    return result
+}
+
+// Example with various operators
+def complex_calculation(x, y, z) {
+    var sum = x + y + z
+    var product = x * y * z
+    var quotient = sum / product
+    
+    // Comparison operators
+    if sum > 100 and product < 1000 {
+        return quotient ** 2
+    } else {
+        return quotient % 10
+    }
+}
+
+// String examples
+var single_quoted = 'This is a single-quoted string'
+var double_quoted = "This is a double-quoted string with escape: \n"
+var multiline = """
+    This is a multiline string
+    that spans multiple lines
+    and preserves formatting
+"""
+
+// Number examples
+var integer = 42
+var float_num = 3.14159
+var hex_num = 0xFF00
+var binary_num = 0b101010
+
+// Boolean and null
+var is_enabled = true
+var is_disabled = false
+var nothing = null
+
+// Array and object literals
+var button_list = ["X", "Y", "A", "B"]
+var config_object = {
+    enabled: true,
+    threshold: 0.75,
+    buttons: button_list
+}
+
+// Control flow examples
+for button in button_list {
+    if button == "X" {
+        continue
+    }
+    
+    print("Processing button: " + button)
+}
+
+var counter = 0
+while counter < 10 {
+    counter += 1
+    
+    if counter == 5 {
+        break
+    }
+}
+
+// Import variations
+import "controlayer/math"
+import math_utils as math
+import { sin, cos, tan } from "controlayer/trigonometry"

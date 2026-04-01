@@ -1,0 +1,77 @@
+{
+  "name": "controlayer-dsl",
+  "displayName": "Controlayer DSL",
+  "description": "Syntax highlighting for Controlayer DSL files",
+  "version": "2.1.0",
+  "publisher": "controlayer",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/javrasya/controlayer-vscode"
+  },
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:ctrl"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "ctrl",
+        "aliases": [
+          "Controlayer DSL",
+          "ctrl"
+        ],
+        "extensions": [
+          ".ctrl"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./images/ctrl-file-icon.png",
+          "dark": "./images/ctrl-file-icon.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "ctrl",
+        "scopeName": "source.ctrl",
+        "path": "./syntaxes/controlayer.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "ctrl",
+        "path": "./snippets/controlayer.json"
+      }
+    ],
+    "configuration": {
+      "title": "Controlayer DSL",
+      "properties": {
+        "ctrl.lsp.serverPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the Controlayer LSP binary. Leave blank to use target/debug/lsp-server relative to the repo."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "tsc -p ./tsconfig.json",
+    "watch": "tsc -watch -p ./tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "16.x",
+    "@types/vscode": "^1.74.0",
+    "typescript": "^4.9.3"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^8.1.0"
+  }
+}

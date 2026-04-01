@@ -1,0 +1,40 @@
+// Test file for formatter - unformatted version
+import   random
+
+feature   AutoPing{
+    name="Auto Ping"
+
+    config{
+        number_of_pings:int{
+            title:"# of Pings"
+            description:"The number of pings to send"
+            default:1
+            range:1..5
+        }
+
+        ads_required:bool{
+            title:"ADS Required"
+            default:true
+        }
+    }
+
+    implementation{
+        state{
+            current_pings:int=0
+            pinging:bool=false
+        }
+
+        on_tick(context,api_events){
+            is_firing=context.is_firing()
+            is_adsing=config.ads_required?context.is_adsing():true
+
+            if(is_firing&&is_adsing&&current_pings<config.number_of_pings){
+                current_pings+=1
+                yield button_click("DPAD_UP")
+            }else if(!is_firing&&pinging){
+                pinging=false
+                current_pings=0
+            }
+        }
+    }
+}

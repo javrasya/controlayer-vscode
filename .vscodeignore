@@ -1,0 +1,17 @@
+.vscode/**
+.vscode-test/**
+src/**
+.gitignore
+.yarnrc
+vsc-extension-quickstart.md
+**/tsconfig.json
+**/.eslintrc.json
+**/*.map
+test/**
+.github/**
+examples/**
+images/*.html
+node_modules/**
+out/test/**
+!out/src/formatter/*.py
+!out/src/lsp/*.py

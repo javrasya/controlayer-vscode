@@ -1,0 +1,632 @@
+{
+  "Feature Template": {
+    "prefix": "feature",
+    "body": [
+      "feature ${1:FeatureName} {",
+      "\tname = \"${2:Display Name}\"",
+      "\t",
+      "\tconfig {",
+      "\t\t${3:# Configuration fields}",
+      "\t}",
+      "\t",
+      "\timplementation {",
+      "\t\ton_init() {",
+      "\t\t\t${4:# Initialize state variables}",
+      "\t\t}",
+      "\t\t",
+      "\t\ton_tick() {",
+      "\t\t\t${0:# Implementation}",
+      "\t\t}",
+      "\t}",
+      "}"
+    ],
+    "description": "Create a complete Controlayer DSL feature template"
+  },
+
+  "Enum Definition": {
+    "prefix": "enum",
+    "body": [
+      "enum ${1:EnumName} {",
+      "\t${2:OPTION_1}: \"${3:Option 1}\"",
+      "\t${4:OPTION_2}: \"${5:Option 2}\"",
+      "}"
+    ],
+    "description": "Create an enum definition (inherits from str, Enum)"
+  },
+
+  "Struct Definition": {
+    "prefix": "struct",
+    "body": [
+      "struct ${1:StructName} {",
+      "\t${2:field_name}: ${3:int} {",
+      "\t\ttitle: \"${4:Field Title}\"",
+      "\t\tdefault: ${5:0}",
+      "\t}",
+      "}"
+    ],
+    "description": "Create a struct definition"
+  },
+
+  "Data Block": {
+    "prefix": "data",
+    "body": [
+      "data ${1:DataName} {",
+      "\tmetadata {",
+      "\t\tname: \"${2:Display Name}\"",
+      "\t\tplural: \"${3:DataNames}\"",
+      "\t\tdescription: \"${4:Description of this data type}\"",
+      "\t\ticon: \"${5:database}\"",
+      "\t\tlist_fields: [\"${6:name}\"]",
+      "\t\tdisplay_field: \"${7:name}\"",
+      "\t}",
+      "\t",
+      "\t${8:name}: str {",
+      "\t\ttitle: \"${9:Name}\"",
+      "\t\tdefault: \"\"",
+      "\t}",
+      "}"
+    ],
+    "description": "Create a data block with metadata for feature-owned data types"
+  },
+
+  "Data Reference Field": {
+    "prefix": "dataref",
+    "body": [
+      "${1:field_name}: Data[${2:self}, ${3:DataType}] {",
+      "\ttitle: \"${4:Field Title}\"",
+      "\tdefault: None",
+      "}"
+    ],
+    "description": "Create a data reference field (Data[self, Type] or Data[\"feature-id\", Type])"
+  },
+
+  "DynamicData Field": {
+    "prefix": "dynamicdata",
+    "body": [
+      "${1:field_name}: DynamicData[${2:self}, ${3:DataType}] {",
+      "\ttitle: \"${4:Field Title}\"",
+      "\tdefault: None",
+      "}"
+    ],
+    "description": "Create a dynamic data reference field with supplier method"
+  },
+
+  "Get Data": {
+    "prefix": "getdata",
+    "body": [
+      "\\$ctrl.get_data(${1:self}, ${2:DataType}, ${3:data_id})"
+    ],
+    "description": "Get a single data object by ID"
+  },
+
+  "Get All Data": {
+    "prefix": "getalldata",
+    "body": [
+      "\\$ctrl.get_all_data(${1:self}, ${2:DataType})"
+    ],
+    "description": "Get all data objects of a type"
+  },
+
+  "Put Data": {
+    "prefix": "putdata",
+    "body": [
+      "\\$ctrl.put_data(${1:data_object})"
+    ],
+    "description": "Store a data object"
+  },
+
+  "Config Field": {
+    "prefix": "field",
+    "body": [
+      "${1:field_name}: ${2:int} {",
+      "\ttitle: \"${3:Field Title}\"",
+      "\tdescription: \"${4:Field description}\"",
+      "\tdefault: ${5:0}",
+      "\trange: [${6:0}, ${7:100}]",
+      "}"
+    ],
+    "description": "Create a configuration field with range"
+  },
+
+  "Config Block": {
+    "prefix": "config",
+    "body": [
+      "config {",
+      "\t${1:field_name}: ${2:int} {",
+      "\t\ttitle: \"${3:Field Title}\"",
+      "\t\tdefault: ${4:0}",
+      "\t}",
+      "}"
+    ],
+    "description": "Create a configuration block"
+  },
+
+  "MCP Block": {
+    "prefix": "mcp",
+    "body": [
+      "mcp {",
+      "\t${1:tool_name}:",
+      "\t\t\"\"\"${2:Tool description}\"\"\"",
+      "\t\tschema:",
+      "\t\t\"\"\"{",
+      "\t\t\t\"type\": \"object\",",
+      "\t\t\t\"properties\": {",
+      "\t\t\t\t\"${3:param}\": {\"type\": \"${4:string}\"}",
+      "\t\t\t},",
+      "\t\t\t\"required\": [\"${3:param}\"]",
+      "\t\t}\"\"\"",
+      "}"
+    ],
+    "description": "Create an MCP tools block with tool declarations and schema"
+  },
+
+  "MCP Tool Declaration": {
+    "prefix": "mcp_tool",
+    "body": [
+      "${1:tool_name}:",
+      "\t\"\"\"${2:Tool description}\"\"\"",
+      "\tschema:",
+      "\t\"\"\"{",
+      "\t\t\"type\": \"object\",",
+      "\t\t\"properties\": {",
+      "\t\t\t\"${3:param}\": {\"type\": \"${4:string}\"}",
+      "\t\t},",
+      "\t\t\"required\": [\"${3:param}\"]",
+      "\t}\"\"\""
+    ],
+    "description": "Add an MCP tool declaration with schema inside an mcp block"
+  },
+
+  "Validate Block": {
+    "prefix": "validate",
+    "body": [
+      "validate() {",
+      "\t${0:# Validation logic}",
+      "}"
+    ],
+    "description": "Create a validate method within a config block"
+  },
+
+  "Implementation Block": {
+    "prefix": "implementation",
+    "body": [
+      "implementation {",
+      "\ton_init() {",
+      "\t\t${1:# Initialize state variables}",
+      "\t}",
+      "\t",
+      "\ton_tick() {",
+      "\t\t${0:# Implementation}",
+      "\t}",
+      "}"
+    ],
+    "description": "Create an implementation block"
+  },
+
+  "On Init Method": {
+    "prefix": "on_init",
+    "body": [
+      "on_init() {",
+      "\tself.${1:counter} = ${2:0}",
+      "\tself.${3:items} = []",
+      "\tself.${4:cache} = {}",
+      "}"
+    ],
+    "description": "Create an on_init method to initialize state variables"
+  },
+
+  "On Close Method": {
+    "prefix": "on_close",
+    "body": [
+      "on_close() {",
+      "\t${0:# Cleanup code}",
+      "}"
+    ],
+    "description": "Create an on_close method for cleanup"
+  },
+
+  "On Tick Method": {
+    "prefix": "on_tick",
+    "body": [
+      "on_tick() {",
+      "\tif \\$ctrl.is_firing() {",
+      "\t\tself.${1:counter} = self.${1:counter} + 1",
+      "\t}",
+      "\t$0",
+      "}"
+    ],
+    "description": "Create an on_tick method with state access and firing check"
+  },
+
+  "Method Definition": {
+    "prefix": "method",
+    "body": [
+      "method ${1:method_name}(${2:params}) -> ${3:None} {",
+      "\t${0:# Method implementation}",
+      "}"
+    ],
+    "description": "Create a method definition with return type"
+  },
+
+  "If Statement": {
+    "prefix": "if",
+    "body": [
+      "if ${1:condition} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Create an if statement"
+  },
+
+  "If-Else Statement": {
+    "prefix": "ifelse",
+    "body": [
+      "if ${1:condition} {",
+      "\t${2}",
+      "} else {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Create an if-else statement"
+  },
+
+  "If-Elif-Else Statement": {
+    "prefix": "ifelif",
+    "body": [
+      "if ${1:condition1} {",
+      "\t${2}",
+      "} elif ${3:condition2} {",
+      "\t${4}",
+      "} else {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Create an if-elif-else statement"
+  },
+
+  "For Loop": {
+    "prefix": "for",
+    "body": [
+      "for ${1:item} in ${2:collection} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Create a for loop"
+  },
+
+  "While Loop": {
+    "prefix": "while",
+    "body": [
+      "while ${1:condition} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Create a while loop"
+  },
+
+  "Match Statement": {
+    "prefix": "match",
+    "body": [
+      "match ${1:expression} {",
+      "\tcase ${2:pattern} {",
+      "\t\t${3}",
+      "\t}",
+      "\tcase _ {",
+      "\t\t${0}",
+      "\t}",
+      "}"
+    ],
+    "description": "Create a match statement with wildcard default case"
+  },
+
+  "Button Click Action": {
+    "prefix": "button_click",
+    "body": [
+      "yield \\$ctrl.button_click(XButton.${1:A})"
+    ],
+    "description": "Generate a button click action"
+  },
+
+  "Button Press Action": {
+    "prefix": "button_press",
+    "body": [
+      "yield \\$ctrl.button_press(XButton.${1:A})"
+    ],
+    "description": "Generate a button press action"
+  },
+
+  "Button Release Action": {
+    "prefix": "button_release",
+    "body": [
+      "yield \\$ctrl.button_release(XButton.${1:A})"
+    ],
+    "description": "Generate a button release action"
+  },
+
+  "Keyboard Click Action": {
+    "prefix": "keyboard_click",
+    "body": [
+      "yield \\$ctrl.keyboard_click(KeyboardKey.${1:SPACE})"
+    ],
+    "description": "Generate a keyboard click action"
+  },
+
+  "Mouse Move": {
+    "prefix": "mouse_move",
+    "body": [
+      "yield \\$ctrl.mouse_move(${1:x}, ${2:y})"
+    ],
+    "description": "Move mouse to a position"
+  },
+
+  "Axis Offset": {
+    "prefix": "axis_offset",
+    "body": [
+      "yield \\$ctrl.axis_offset(Axis.${1:RIGHT_STICK_X}, ${2:value})"
+    ],
+    "description": "Offset an axis value"
+  },
+
+  "Vibrate": {
+    "prefix": "vibrate",
+    "body": [
+      "yield \\$ctrl.vibrate(${1:200})"
+    ],
+    "description": "Vibrate controller for N milliseconds"
+  },
+
+  "Context Firing Check": {
+    "prefix": "firing",
+    "body": [
+      "if \\$ctrl.is_firing() {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Check if player is firing"
+  },
+
+  "Context ADS Check": {
+    "prefix": "adsing",
+    "body": [
+      "if \\$ctrl.is_adsing() {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Check if player is aiming down sights"
+  },
+
+  "Context Button Pressed": {
+    "prefix": "button_pressed",
+    "body": [
+      "if \\$ctrl.is_button_pressed(XButton.${1:A}) {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Check if button was pressed this tick"
+  },
+
+  "Log Info": {
+    "prefix": "ctrl_info",
+    "body": [
+      "\\$ctrl.info(${1:\"message\"})"
+    ],
+    "description": "Log an info message via $ctrl"
+  },
+
+  "Log Debug": {
+    "prefix": "ctrl_debug",
+    "body": [
+      "\\$ctrl.debug(${1:\"message\"})"
+    ],
+    "description": "Log a debug message via $ctrl"
+  },
+
+  "Log Warning": {
+    "prefix": "ctrl_warning",
+    "body": [
+      "\\$ctrl.warning(${1:\"message\"})"
+    ],
+    "description": "Log a warning message via $ctrl"
+  },
+
+  "Log Error": {
+    "prefix": "ctrl_error",
+    "body": [
+      "\\$ctrl.error(${1:\"message\"})"
+    ],
+    "description": "Log an error message via $ctrl"
+  },
+
+  "Now Milliseconds": {
+    "prefix": "ctrl_now_ms",
+    "body": [
+      "\\$ctrl.now_ms()"
+    ],
+    "description": "Get current time in milliseconds"
+  },
+
+  "Elapsed Milliseconds": {
+    "prefix": "ctrl_elapsed_ms",
+    "body": [
+      "\\$ctrl.elapsed_ms(${1:start_time})"
+    ],
+    "description": "Get elapsed time in milliseconds since start_time"
+  },
+
+  "Context Set": {
+    "prefix": "ctrl_set",
+    "body": [
+      "\\$ctrl.set(${1:\"key\"}, ${2:value})"
+    ],
+    "description": "Set a context value"
+  },
+
+  "Context Get": {
+    "prefix": "ctrl_get",
+    "body": [
+      "\\$ctrl.get(${1:\"feature-id\"}, ${2:\"key\"})"
+    ],
+    "description": "Get a context value from a feature"
+  },
+
+  "Context Has Changed": {
+    "prefix": "ctrl_has_changed",
+    "body": [
+      "\\$ctrl.has_changed(${1:\"feature-id\"}, ${2:\"key\"})"
+    ],
+    "description": "Check if a context value from a feature has changed"
+  },
+
+  "List Declaration": {
+    "prefix": "list",
+    "body": [
+      "${1:items}: List[${2:int}] = []"
+    ],
+    "description": "Declare a typed list"
+  },
+
+  "Dictionary Declaration": {
+    "prefix": "dict",
+    "body": [
+      "${1:cache}: Dict[${2:str}, ${3:int}] = {}"
+    ],
+    "description": "Declare a typed dictionary"
+  },
+
+  "Tuple Declaration": {
+    "prefix": "tuple",
+    "body": [
+      "${1:point}: Tuple[${2:float}, ${3:float}] = (${4:0.0}, ${5:0.0})"
+    ],
+    "description": "Declare a tuple"
+  },
+
+  "List Append": {
+    "prefix": "append",
+    "body": [
+      "${1:list}.append(${2:item})"
+    ],
+    "description": "Append item to list"
+  },
+
+  "Dictionary Get": {
+    "prefix": "get",
+    "body": [
+      "${1:dict}.get(\"${2:key}\", ${3:default})"
+    ],
+    "description": "Get value from dictionary with default"
+  },
+
+  "Monitor Block": {
+    "prefix": "monitor",
+    "body": [
+      "monitor {",
+      "\t${1:metric_name}: ${2:float} {",
+      "\t\ttitle: \"${3:Metric Name}\"",
+      "\t\tdefault: None",
+      "\t}",
+      "}"
+    ],
+    "description": "Create a monitor block for telemetry fields"
+  },
+
+  "Self Variable Access": {
+    "prefix": "self",
+    "body": [
+      "self.${1:variable_name}"
+    ],
+    "description": "Access a state variable using self.field syntax"
+  },
+
+  "Self Assignment": {
+    "prefix": "self_assign",
+    "body": [
+      "self.${1:variable_name} = ${2:value}"
+    ],
+    "description": "Assign value to state variable using self.field syntax"
+  },
+
+  "Self Counter Increment": {
+    "prefix": "self_increment",
+    "body": [
+      "self.${1:counter} = self.${1:counter} + 1"
+    ],
+    "description": "Increment a state counter variable"
+  },
+
+  "Self Boolean Toggle": {
+    "prefix": "self_toggle",
+    "body": [
+      "self.${1:flag} = not self.${1:flag}"
+    ],
+    "description": "Toggle a boolean state variable"
+  },
+
+  "Self Time Update": {
+    "prefix": "self_time",
+    "body": [
+      "self.${1:last_time} = \\$ctrl.now_ms()"
+    ],
+    "description": "Update a timestamp state variable"
+  },
+
+  "Self Conditional": {
+    "prefix": "self_if",
+    "body": [
+      "if self.${1:condition} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Conditional statement using state variable"
+  },
+
+  "Gaming Feature Template": {
+    "prefix": "gaming_feature",
+    "body": [
+      "feature ${1:GamingFeature} {",
+      "\tname = \"${2:Gaming Feature}\"",
+      "\t",
+      "\tconfig {",
+      "\t\tenabled: bool {",
+      "\t\t\ttitle: \"Enable Feature\"",
+      "\t\t\tdefault: True",
+      "\t\t}",
+      "\t\t",
+      "\t\tintensity: float {",
+      "\t\t\ttitle: \"Intensity\"",
+      "\t\t\tdefault: ${3:1.0}",
+      "\t\t\trange: [0.1, 2.0]",
+      "\t\t}",
+      "\t}",
+      "\t",
+      "\tmonitor {",
+      "\t\tactive: bool {",
+      "\t\t\ttitle: \"Active\"",
+      "\t\t\tdefault: None",
+      "\t\t}",
+      "\t}",
+      "\t",
+      "\timplementation {",
+      "\t\ton_init() {",
+      "\t\t\tself.active = False",
+      "\t\t\tself.last_trigger_time = 0",
+      "\t\t}",
+      "\t\t",
+      "\t\ton_tick() {",
+      "\t\t\tif not self.config.enabled {",
+      "\t\t\t\treturn",
+      "\t\t\t}",
+      "\t\t\t",
+      "\t\t\tif \\$ctrl.is_button_pressed(XButton.${4:A}) {",
+      "\t\t\t\tself.active = True",
+      "\t\t\t\tself.last_trigger_time = \\$ctrl.now_ms()",
+      "\t\t\t\tself.monitor.active = True",
+      "\t\t\t\t${0:# Feature logic}",
+      "\t\t\t}",
+      "\t\t}",
+      "\t}",
+      "}"
+    ],
+    "description": "Create a complete gaming feature template with modern syntax"
+  }
+}
